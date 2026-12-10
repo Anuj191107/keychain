@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f0df">
+  <meta name="description" content="A tiny arcade and photobooth for playing together.">
+  <title>Pocket Playhouse</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/photobooth-v9.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pocket Playhouse home" data-home>
+        <span class="brand-mark">PP</span>
+        <span>pocket<span class="brand-light">playhouse</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="arcade">Arcade</button>
+        <button class="nav-link" data-view="party">Party table</button>
+        <button class="nav-link" data-view="booth">Photobooth</button>
+      </nav>
+      <span class="offline-pill"><i></i> made to play offline</span>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR LITTLE CORNER OF FUN</p>
+          <h1>Big fun.<br><em>Small screen.</em></h1>
+          <p class="hero-sub">A pocket-sized arcade, a table full of games, and a photobooth that keeps the memories on your device.</p>
+          <div class="hero-actions">
+            <button class="button button-dark" data-view="arcade">Enter the arcade <span>↗</span></button>
+            <button class="button button-quiet" data-view="booth">Take a photo strip</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a playful arcade machine">
+          <div class="sunburst"></div>
+          <div class="arcade-machine">
+            <div class="machine-top"><span>POCKET<br>ARCADE</span><b>✦</b></div>
+            <div class="machine-screen"><span class="pixel-ghost">👾</span><span class="pixel-star">✦</span><small>INSERT<br>GOOD VIBES</small></div>
+            <div class="machine-controls"><i></i><i></i><i></i><b></b><b></b></div>
+            <div class="machine-foot"></div>
+          </div>
+          <span class="float-tag tag-one">PLAYER 01</span>
+          <span class="float-tag tag-two">PRESS START!</span>
+          <span class="spark spark-one">✳</span><span class="spark spark-two">✦</span>
+        </div>
+      </section>
+
+      <section class="view-section active" id="view-arcade">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / SOLO PLAY</p><h2>The arcade</h2><p>Quick rounds or a little longer adventure. Pick your cabinet.</p></div>
+          <span class="section-stamp">NO COINS<br>REQUIRED</span>
+        </div>
+        <div class="filter-row">
+          <button class="chip selected" data-filter="all">All games</button>
+          <button class="chip" data-filter="quick">Quick play</button>
+          <button class="chip" data-filter="long">Stay awhile</button>
+          <button class="chip" data-filter="classic">Classics</button>
+        </div>
+        <div class="game-grid" id="arcade-grid"></div>
+      </section>
+
+      <section class="view-section" id="view-party">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / PASS THE DEVICE</p><h2>The party table</h2><p>One screen, several players. Pick a game and pass the device when it's your turn.</p></div>
+          <span class="section-stamp coral-stamp">2–5<br>PLAYERS*</span>
+        </div>
+        <div class="party-note">*Player count depends on the game. Chess is two-player; Ludo supports up to four. No accounts, no online rooms.</div>
+        <div class="game-grid" id="party-grid"></div>
+      </section>
+
+      <section class="view-section" id="view-booth">
+        <div class="section-heading">
+          <div><p class="eyebrow">03 / KEEP A LITTLE MEMORY</p><h2>The photobooth</h2><p>Choose your look before the countdown. Make a strip worth keeping.</p></div>
+          <span class="section-stamp blue-stamp">LOCAL<br>ONLY</span>
+        </div>
+        <div class="photobooth-v9">
+          <div class="booth-note"><span>✿</span><div><strong>Just between you and your device.</strong><small>Photos stay in temporary browser memory. Nothing is uploaded.</small></div><span>♡</span></div>
+          <div class="booth-step" id="setupStep">
+            <div class="booth-step-heading"><span class="step-number">01</span><div><p class="eyebrow">first, the setup</p><h3>How many little moments?</h3></div></div>
+            <div class="choice-row" id="shotChoices" role="group" aria-label="Number of photos"><button class="choice-chip" data-count="2">2 shots</button><button class="choice-chip" data-count="3">3 shots</button><button class="choice-chip selected" data-count="4">4 shots</button><button class="choice-chip" data-count="6">6 shots</button></div>
+            <div class="booth-settings">
+              <label>Countdown<select id="countdown"><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="10">10 seconds</option></select></label>
+              <label>Camera<select id="cameraFacing"><option value="user">Front camera</option><option value="environment">Rear camera</option></select></label>
+              <label>Photo shape<select id="photoRatio"><option value="4/3" selected>Classic 4:3</option><option value="1/1">Square 1:1</option><option value="3/4">Portrait 3:4</option></select></label>
+            </div>
+            <fieldset class="live-filter-field"><legend>Choose your filter before taking photos</legend><div class="filter-options" id="liveFilterOptions">
+              <button class="filter-chip selected" data-filter="none">Original</button><button class="filter-chip" data-filter="mono">B&amp;W</button><button class="filter-chip" data-filter="warm">Warm</button><button class="filter-chip" data-filter="soft">Soft</button><button class="filter-chip" data-filter="vintage">Vintage</button><button class="filter-chip" data-filter="cool">Cool</button><button class="filter-chip" data-filter="flash">Night flash</button><button class="filter-chip" data-filter="leak">Light leak</button><button class="filter-chip" data-filter="poster">Poster</button>
+            </div></fieldset>
+            <div class="camera-stage"><video id="cameraPreview" autoplay playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder"><span>▣</span><strong>Your little photo corner</strong><small>Allow camera access when your browser asks.</small></div><div class="camera-countdown is-hidden" id="countdownOverlay">3</div><div class="camera-live-label">LIVE PREVIEW</div></div>
+            <div class="camera-actions"><button class="button button-quiet" id="startCamera" type="button">Turn on camera</button><button class="button button-quiet" id="flipCamera" type="button" disabled>↻ Flip camera</button><button class="button button-dark" id="captureStart" type="button" disabled>Start photo session</button></div>
+            <p class="booth-status" id="cameraStatus" role="status">Your camera stays on this device. No photos are sent anywhere.</p>
+          </div>
+          <div class="booth-step is-hidden" id="reviewStep">
+            <div class="booth-step-heading"><span class="step-number">02</span><div><p class="eyebrow">the little collection</p><h3>Your snapshots</h3></div></div>
+            <div class="captured-grid" id="capturedGrid"></div>
+            <div class="camera-actions"><button class="button button-quiet" id="retakeAll" type="button">Retake all</button><button class="button button-dark" id="customizeGo" type="button">Make the photo strip</button></div>
+          </div>
+          <div class="booth-step is-hidden" id="customizeStep">
+            <div class="booth-step-heading"><span class="step-number">03</span><div><p class="eyebrow">make it yours</p><h3>A little finishing touch</h3></div></div>
+            <div class="customizer-grid">
+              <div class="custom-controls">
+                <fieldset><legend>Change the look</legend><div class="filter-options"><button class="filter-chip selected" data-filter="none">Original</button><button class="filter-chip" data-filter="mono">B&amp;W</button><button class="filter-chip" data-filter="warm">Warm</button><button class="filter-chip" data-filter="soft">Soft</button><button class="filter-chip" data-filter="vintage">Vintage</button><button class="filter-chip" data-filter="cool">Cool</button><button class="filter-chip" data-filter="flash">Night flash</button><button class="filter-chip" data-filter="leak">Light leak</button><button class="filter-chip" data-filter="poster">Poster</button></div></fieldset>
+                <fieldset><legend>Arrange your photos</legend><div class="layout-options"><button class="layout-chip selected" data-layout="strip">▥ <span>Classic strip</span></button><button class="layout-chip" data-layout="grid">▦ <span>Little grid</span></button><button class="layout-chip" data-layout="film">▤ <span>Film frame</span></button></div></fieldset>
+                <fieldset><legend>Frame colour</legend><div class="swatches" id="colourChoices"><button class="swatch selected" data-colour="#f7f0e4" aria-label="Cream" style="--swatch:#f7f0e4"></button><button class="swatch" data-colour="#e7b9a8" aria-label="Dusty rose" style="--swatch:#e7b9a8"></button><button class="swatch" data-colour="#c8d2bd" aria-label="Sage" style="--swatch:#c8d2bd"></button><button class="swatch" data-colour="#c5d6d8" aria-label="Misty blue" style="--swatch:#c5d6d8"></button><button class="swatch" data-colour="#e8d69f" aria-label="Butter yellow" style="--swatch:#e8d69f"></button><button class="swatch" data-colour="#d6c7d8" aria-label="Lilac" style="--swatch:#d6c7d8"></button><button class="swatch" data-colour="#51483f" aria-label="Charcoal" style="--swatch:#51483f"></button></div></fieldset>
+                <fieldset><legend>Paper texture</legend><div class="texture-options"><button class="texture-chip selected" data-texture="plain">Plain</button><button class="texture-chip" data-texture="grain">Grain</button><button class="texture-chip" data-texture="dots">Dots</button><button class="texture-chip" data-texture="linen">Linen</button></div></fieldset>
+                <label class="caption-field">A tiny caption <input id="stripCaption" maxlength="42" placeholder="e.g. a day to remember"></label>
+              </div>
+              <div class="preview-wrap"><p class="preview-label">YOUR LITTLE KEEPSAKE</p><div id="stripPreview" class="strip-preview texture-plain"><div class="preview-photos" id="previewPhotos"></div><div class="preview-caption" id="previewCaption">Keep a tiny strip of the day.</div><div class="preview-date" id="previewDate"></div></div></div>
+            </div>
+            <div class="camera-actions finish-actions"><button class="button button-quiet" id="backToShots" type="button">Back to photos</button><button class="button button-dark" id="downloadStrip" type="button">↓ Save to device</button><button class="button button-quiet" id="shareStrip" type="button">Share</button></div>
+            <p class="booth-status" id="saveStatus" role="status">Your finished strip is made right here, on your device.</p>
+          </div>
+          <p class="booth-footnote">Keep a tiny strip of the day.</p>
+        </div>
+      </section>
+    </main>
+    <footer><span>POCKET PLAYHOUSE © 2026</span><span>Made for the people around the table.</span><button id="install-app" hidden>Install app</button></footer>
+  </div>
+
+  <div class="modal-backdrop" id="game-modal" hidden>
+    <div class="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-title">
+      <div class="modal-top"><div><p class="eyebrow" id="game-kicker">GAME CABINET</p><h2 id="game-title">Game</h2></div><button class="close-button" id="close-game" aria-label="Close game">×</button></div>
+      <div id="game-instructions" class="game-instructions"></div>
+      <div class="game-stage" id="game-stage"></div>
+      <div class="game-footer"><span id="game-status">Ready when you are.</span><button class="button button-dark" id="restart-game">Restart</button></div>
+    </div>
+  </div>
+  <script src="js/games.js"></script>
+  <script src="js/photobooth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
